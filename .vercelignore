@@ -1,0 +1,16 @@
+# Never uploaded: secrets, your own data, and what the hosted studio does not use.
+.env
+.env.*
+.venv
+.genesis
+.pytest_cache
+__pycache__
+/data
+/results
+/examples
+/tests
+/analyst.py
+/crash.py
+/report.py
+/Dockerfile
+/NOTES.private.md

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23257de0' d='M2 9h3v5H2zM6.500 5h3v9h-3zM11 2h3v12h-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/vendor/plotly.min.js"></script>
+<script defer src="/static/vendor/marked.umd.js"></script>
+<script defer src="/static/vendor/purify.min.js"></script>
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<aside id="side">
+  <h1>Data Studio</h1>
+  <button id="upload" class="primary">Upload a file</button>
+  <input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx" hidden>
+  <nav id="datasets" aria-label="Datasets"></nav>
+  <button id="open-settings" class="model"><span id="model-name">Settings</span><small id="model-source"></small></button>
+</aside>
+
+<main>
+  <p id="notice" role="alert" hidden></p>
+
+  <section id="welcome">
+    <h2>Ask questions about your own data</h2>
+    <p>Upload a CSV, TSV or Excel file of up to <span id="max-upload">100</span> MB. You get a profile of it straight away, then ask anything in plain words.</p>
+    <button id="drop" class="drop"><strong>Choose a file</strong><span>or drop it anywhere on this page</span></button>
+    <p class="quiet"><span data-hosted="no" hidden>Files stay on this computer.</span><span data-hosted="yes" hidden>This is a demo, so do not upload private data. Files are stored online, only this browser can open them, and they are deleted after 3 days.</span> When you ask a question, the column names, sample values and computed results go to the model service in Settings.</p>
+  </section>
+
+  <section id="work" hidden>
+    <header>
+      <div><h2 id="name"></h2><p id="facts" class="quiet"></p></div>
+      <div id="tabs" role="tablist">
+        <button role="tab" data-tab="ask" aria-controls="tab-ask">Ask</button>
+        <button role="tab" data-tab="data" aria-controls="tab-data">Data</button>
+        <button role="tab" data-tab="board" aria-controls="tab-board">Dashboard</button>
+      </div>
+    </header>
+    <div id="tab-ask" role="tabpanel">
+      <div id="chat"></div>
+      <form id="form">
+        <textarea id="question" rows="1" maxlength="4000" placeholder="Ask about this data" aria-label="Your question"></textarea>
+        <button id="send" class="primary">Ask</button>
+      </form>
+    </div>
+    <div id="tab-data" role="tabpanel" hidden></div>
+    <div id="tab-board" role="tabpanel" hidden></div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" id="settings-form">
+    <h2>Model settings</h2>
+    <p id="settings-now" class="quiet"></p>
+    <div class="warning" data-hosted="yes" hidden>
+      <p><strong>Demo project, for testing only.</strong> Use a free AI service, such as <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a>, and a <strong>temporary API key</strong>. Delete the key there when you finish.</p>
+      <p>Your key stays in this browser tab. It is sent through this site only to test it and to answer your questions, and is not saved on the server.</p>
+    </div>
+    <label>API address<input id="base-url" type="url" required placeholder="https://api.openai.com"></label>
+    <label>API key<input id="api-key" type="password" autocomplete="off" placeholder="Paste your key"></label>
+    <label>Model<input id="model" required list="models" placeholder="gpt-4o-mini"></label>
+    <datalist id="models"></datalist>
+    <p class="quiet" data-hosted="no">Any OpenAI-compatible service works. What you enter here is kept in memory until the server stops. To keep it, put it in a <code>.env</code> file as <code>.env.example</code> shows.</p>
+    <p id="settings-result" role="status"></p>
+    <div class="row"><button type="submit" class="primary">Save and test</button><button type="button" id="settings-reset" data-hosted="no">Use the .env values</button><button type="button" id="forget-key" data-hosted="yes" hidden>Forget my key</button><button type="button" id="settings-close">Close</button></div>
+  </form>
+</dialog>
+
+</body>
+</html>
