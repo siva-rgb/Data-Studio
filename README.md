@@ -1,5 +1,7 @@
 # Data Studio
 
+**Try it live: https://data-studio-six.vercel.app** (a demo: bring your own API key, and do not upload private data)
+
 Upload a CSV, TSV or Excel file and ask questions about it in plain words. An agent built on
 [agentsdk](#agentsdk-is-not-included) writes and runs Python to answer, and shows interactive charts and tables.
 
