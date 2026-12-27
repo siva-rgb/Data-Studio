@@ -7,6 +7,8 @@ Upload a CSV, TSV or Excel file and ask questions about it in plain words. An ag
 
 > **agentsdk is private and not part of this repository, so the code here does not run by itself.**
 
+How it works, with diagrams: [ARCHITECTURE.md](ARCHITECTURE.md)
+
 ## Start it
 
 Docker Desktop must be running. The first two lines are needed once.
